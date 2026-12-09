@@ -1,0 +1,55 @@
+#include <iostream>
+#include <vector>
+#include <tuple>
+#include <queue>
+using namespace std;
+
+int main()
+{
+    int R,C;cin>>R>>C;
+    vector<vector<char>> grid(R,vector(C,'0'));
+    queue<tuple<int,int,int>> q;
+    vector<vector<bool>> vis(R,vector<bool>(C,false));
+    for (int i=0;i<R;i++) for (int j=0;j<C;j++)
+        {
+            cin>>grid[i][j];
+            if (grid[i][j]=='R')
+            {
+                q.push(make_tuple(i,j,0));
+                vis[i][j]=true;
+            }
+        }
+    cout << "\n";
+    while (!q.empty())
+    {
+        int size = q.size();
+        tuple<int,int,int> curr=q.front();q.pop();
+        int row = get<0>(curr);
+        int col = get<1>(curr);
+        int steps = get<2>(curr);
+        int diff[8][2]={{-1,-1},{-1,0},{-1,1},{0,-1},{0,1},{1,-1},{1,0},{1,1}};
+        while (size--)
+        {
+            for (int i=0;i<8;i++)
+            {
+                int ar=row+diff[i][0];
+                int ac=col+diff[i][1];
+                if (ar>=0 && ar<R && ac>=0 && ac<C && vis[ar][ac]==false)
+                {
+                    if (grid[ar][ac]=='0')
+                    {
+                        q.push(make_tuple(ar,ac,steps+1));
+                        vis[ar][ac]=true;
+                    }
+                    else if (grid[ar][ac]=='C')
+                    {
+                        cout << steps+1 << endl;
+                        return 0;
+                    }
+                }
+            }
+        }
+    }
+    cout << -1 << endl;
+    return 0;
+}
